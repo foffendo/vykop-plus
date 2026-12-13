@@ -2,20 +2,26 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:24px;background:#f2f4ef;color:#19352f;font:15px system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{letter-spacing:-2px}h2{font-size:19px;margin:0 0 16px}button,input,select,textarea{font:inherit;border:1px solid #d6dfda;background:white;color:inherit;padding:11px;border-radius:9px;min-width:0}button{cursor:pointer;font-weight:650}button:hover{border-color:#52765d}input,textarea,select{width:100%;margin-top:5px;font-size:16px}label,small{font-size:13px;color:#51665e}main{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}section,aside{background:white;border-radius:18px;padding:22px;margin-bottom:16px;border:1px solid #dfe5df}aside{position:sticky;top:15px}article{background:#153b32;color:#daff75;border-radius:13px;padding:20px;margin-bottom:18px}strong{display:block;font-size:32px;letter-spacing:-1px}.lime{background:#d8fa79;border:none}.grid,.segment,.item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;align-items:end}.segment{grid-template-columns:repeat(3,minmax(0,1fr)) auto}.item{grid-template-columns:2fr 1fr 1fr 1fr auto;border-top:1px solid #ddd;padding-top:12px}.line{padding:10px 0;border-bottom:1px solid #ddd;flex-wrap:nowrap;break-inside:avoid}.line span{overflow-wrap:anywhere;min-width:0}b{white-space:nowrap}#paper{display:none}summary{cursor:pointer;font-weight:bold;margin-bottom:14px}p{white-space:pre-wrap;overflow-wrap:anywhere}input:invalid{border-color:#bd5137}
 @media(max-width:940px){main{display:block}body{padding:12px}section,aside{padding:14px}.item{grid-template-columns:1fr 1fr 1fr auto}.item label:first-child{grid-column:1/-1}nav{gap:5px}button{padding:10px}header{margin-bottom:15px}h1{margin:6px 0}article{position:static}}
-@media print{body{background:white;padding:0;font-size:11pt}header,main{display:none}#paper{display:block}#paper h1{border-bottom:4px solid;padding-bottom:15px}strong{font-size:24px}.end{break-inside:avoid}@page{margin:18mm}}
+body{background:#edf2f1;font-family:"Segoe UI",system-ui,sans-serif}header{margin-bottom:20px}header h1{margin:0;font-size:36px}section,aside{box-shadow:0 6px 20px #17372e08}h2{display:flex;align-items:center;gap:12px}h2 i{font:700 13px system-ui;background:#e4f2dc;color:#315b41;padding:7px;border-radius:9px}input,textarea,select{background:#f8faf9}input:focus,textarea:focus,select:focus{outline:2px solid #51876d}button:disabled{opacity:.5;cursor:default}article{background:linear-gradient(115deg,#113e35,#21594a);padding:24px}article strong{font-size:clamp(28px,4vw,40px);margin:7px 0}#stats,#caption{color:white;font-size:14px}#volume{background:#e5f3ed;padding:10px;border-radius:10px}.job{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:10px;align-items:end;padding:14px 0;border-top:1px solid #dae4dc}.job label{min-width:0}.job input:disabled{opacity:.55}.job output{grid-column:1/-1;text-align:right;font-size:14px;font-weight:650;color:#27674e}.item{margin-top:12px}.item button,.segment button{color:#a44936}aside{max-height:calc(100vh - 35px);overflow:auto}#preview{width:100%;margin-bottom:12px}dialog{border:none;border-radius:16px;width:min(850px,96vw);padding:20px}dialog::backdrop{background:#102f28aa}
+.sheet{color:#183d36;font:14px/1.5 "Segoe UI",sans-serif;overflow-wrap:anywhere}.mast{display:flex;justify-content:space-between;align-items:center;border-top:6px solid #17493f;padding:18px 0;border-bottom:1px solid #aac2bc}.mast h1{font-size:2em;letter-spacing:-1px;margin:0}.sheet small{font-size:.8em;text-transform:uppercase;letter-spacing:1.3px;color:#427363;font-weight:bold}.parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0}.parties div{white-space:pre-line}.sheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.94em}.sheet th,.sheet td{padding:10px 6px;text-align:right;border-bottom:1px solid #cfddd8}.sheet th{background:#e5f1ed}.sheet :is(th,td):first-child{text-align:left;width:36%}.sheet tr,.end,.parties{break-inside:avoid}.end{margin:18px 0 24px auto;width:65%}.grand{border-top:3px solid #17493f;padding:12px;background:#edf6da;text-align:right}.sheet footer{border-top:1px solid #bfd2cc;padding-top:12px;margin-top:30px;font-size:.9em}
+@media(max-width:940px){aside{max-height:none}.job{grid-template-columns:1fr 1fr}.job label:first-child{grid-column:1/-1}.sheet{font-size:12px}.end{width:100%}.sheet td,.sheet th{padding:6px 2px}.mast{display:block}}
+@media print{body{background:white;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,main,dialog{display:none!important}#paper{display:block;font-size:10.5pt}.sheet .mast{display:flex}.end{width:60%}.sheet td,.sheet th{padding:8px 5px}strong{font-size:24px}@page{size:A4;margin:16mm}}
 </style>
 <header><h1>Výkop<span style="color:#70922a">+</span></h1><nav><button id="fresh">Nová zakázka</button><button id="pdf" class="lime">Tisk / PDF</button></nav></header>
 <main><div>
-<section><h2>01　Zakázka</h2><div class="grid"><label>Zákazník<input id="client"></label><label>Místo zakázky<input id="place"></label><label>Datum nabídky<input type="date" id="day"></label><label>Číslo nabídky<input id="code"></label></div>
+<section><h2><i>01</i>Zakázka</h2><div class="grid"><label>Zákazník<input id="client"></label><label>Místo zakázky<input id="place"></label><label>Datum nabídky<input type="date" id="day"></label><label>Číslo nabídky<input id="code"></label></div>
 <details><summary>Moje firma a kontakt</summary><label>Dodavatel, IČO, telefon nebo e-mail<textarea id="company"></textarea></label></details></section>
-<section><h2>02　Úseky výkopu</h2><div id="segments"></div><nav><button id="more">+ Další úsek</button><b id="volume"></b></nav></section>
-<section><h2>03　Práce bagru</h2><div class="grid"><label>Účtovat podle<select id="mode"><option>Objemu</option><option>Hodin</option></select></label><label id="cubic">Cena za m³ (Kč)<input type="number" min="0" step="any" id="rate" value="650"></label><label id="time">Počet hodin<input type="number" min="0" step="any" id="hours"></label><label id="hourly">Kč za hodinu<input type="number" min="0" step="any" id="hourRate"></label></div><small>Ukázkové sazby si uprav podle svého ceníku.</small></section>
-<section><h2>04　Další práce a materiál</h2><small>Vyplň skutečné množství. Prázdné a nulové množství se neúčtuje.</small><div id="items"></div><button id="add">+ Vlastní položka</button></section>
+<section><h2><i>02</i>Úseky výkopu</h2><div id="segments"></div><nav><button id="more">+ Další úsek</button><b id="volume"></b></nav></section>
+<section><h2><i>03</i>Práce bagru</h2>
+<div class="job"><label>Výkop podle objemu<select id="mode"><option value="Objemu">Účtovat výkop</option><option value="Hodin">Bez výkopu</option></select></label><label>Objem (m³)<input id="qty" readonly></label><label>Kč / m³<input type="number" min="0" step="any" id="rate" value="650"></label><output id="cubeSum"></output></div>
+<div class="job"><label>Popis hodinové práce<input id="hourName" value="Prostoj bagru"></label><label>Hodiny<input placeholder="0" type="number" min="0" step="any" id="hours"></label><label>Kč / hod.<input placeholder="0" type="number" min="0" step="any" id="hourRate"></label><output id="hourSum"></output></div>
+<small>Objem se sčítá ze všech úseků. Hodiny přičteme zvlášť. Částky zde jsou před přirážkou a DPH.</small></section>
+<section><h2><i>04</i>Další práce a materiál</h2><small>Vyplň skutečné množství. Prázdné a nulové množství se neúčtuje.</small><div id="items"></div><button id="add">+ Vlastní položka</button></section>
 </div><aside><article><div id="caption"></div><strong id="total" aria-live="polite"></strong><div id="stats"></div></article>
 <h2>Nabídka pro zákazníka</h2><div id="lines"></div><br>
 <div class="grid"><label>Přirážka (%)<input type="number" min="0" step="any" id="extra" value="0"></label><label>DPH (%)<input type="number" min="0" max="100" step="any" id="vat" value="0"></label></div>
 <small>Přirážka je zahrnutá v cenách položek. DPH nech na nule, pokud ji nepřipočítáváš.</small><p><label>Poznámka do nabídky<textarea rows="3" id="note"></textarea></label></p>
-<nav><button id="copy">Kopírovat nabídku</button><button class="lime" id="printNow">Tisk / PDF</button></nav><p><small id="status" role="status"></small></p></aside></main><div id="paper"></div>
+<button id="preview">Náhled nabídky</button><nav><button id="copy">Kopírovat nabídku</button><button class="lime" id="printNow">Tisk / PDF</button></nav><p><small id="status" role="status"></small></p></aside></main><div id="paper" class="sheet"></div><dialog id="modal"><nav><button onclick="this.closest('dialog').close()">Zavřít</button><button class="lime" onclick="this.closest('dialog').close();window.print()">Tisk / PDF</button></nav><br><div class="sheet" id="sample"></div></dialog>
 <script>
 const $=id=>document.getElementById(id), key='vykop-plus-1'
 const fmt=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:6}), cash=n=>fmt(n)+' Kč', round=n=>Math.round((n+Number.EPSILON)*100)/100
@@ -38,6 +44,8 @@ function row(id,values){
 }
 const read=id=>Array.from($(id).children,r=>Array.from(r.querySelectorAll('input'),i=>i.value))
 function init(data={}){
+ if(!('hourName' in data)&&data.mode==='Hodin')data.hourName='Bagr s obsluhou'
+ if(!('hourName' in data)&&data.mode==='Objemu')data.hours=''
  fields.forEach(f=>f.value=data[f.id]??(f.id==='day'?new Date().toLocaleDateString('sv-SE'):f.id==='mode'?'Objemu':f.defaultValue))
  $('segments').replaceChildren();$('items').replaceChildren()
  for(const v of data.segments??[['','','']])row('segments',v)
@@ -45,19 +53,23 @@ function init(data={}){
  update()
 }
 function update(){
- const hourly=$('mode').value==='Hodin'
- $('cubic').hidden=hourly;$('time').hidden=$('hourly').hidden=!hourly
+ const byVolume=$('mode').value==='Objemu'
+ $('rate').disabled=!byVolume
  const data=Object.fromEntries(fields.map(f=>[f.id,f.value]))
  data.segments=read('segments');data.items=read('items')
  let msg='Rozpracovaná nabídka uložena v tomto prohlížeči.'
  try{localStorage.setItem(key,JSON.stringify(data))}catch{msg='Ukládání není dostupné.'}
  const volume=+data.segments.reduce((sum,[w,l,d])=>sum+w*l*d,0).toFixed(6)
- const rows=[hourly?['Bagr s obsluhou',data.hours,'h',data.hourRate]:['Výkop bagrem',volume,'m³',data.rate],...data.items].filter(r=>+r[1]>0)
- const invalid=document.querySelector('input:invalid')||rows.some(([n,q,u,p])=>!n.trim()||!u.trim()||!(+p>0))||data.segments.some(v=>v.some(Number)&&!v.every(x=>+x>0))
- let base=0
+ $('qty').value=fmt(volume)
+ $('cubeSum').textContent=byVolume?cash(round(volume*data.rate)):'Neúčtuje se'
+ $('hourSum').textContent=cash(round(data.hours*data.hourRate))
+ const rows=[['Výkop bagrem',byVolume?volume:0,'m³',data.rate],[data.hourName,data.hours,'h',data.hourRate],...data.items].filter(r=>+r[1]>0)
+ const invalid=document.querySelector('input:enabled:invalid')||rows.some(([n,q,u,p])=>!n.trim()||!u.trim()||!(+p>0))||data.segments.some(v=>v.some(Number)&&!v.every(x=>+x>0))
+ let base=0,table=""
  const line=(name,price,detail='')=>'<div class="line"><span>'+esc(name)+(detail?'<br><small>'+esc(detail)+'</small>':'')+'</span><b>'+cash(price)+'</b></div>'
  let html=rows.map(([name,q,u,p])=>{
   const rate=round(p*(1+data.extra/100)),cost=round(q*rate)
+  table+='<tr><td>'+esc(name)+'</td><td>'+fmt(+q)+' '+esc(u)+'</td><td>'+cash(rate)+'</td><td>'+cash(cost)+'</td></tr>'
   base=round(base+cost);return line(name,cost,fmt(+q)+' '+u+' × '+cash(rate))
  }).join('')
  const tax=round(base*data.vat/100),total=round(base+tax)
@@ -70,8 +82,12 @@ function update(){
  $('status').textContent=invalid?'Zkontroluj rozměry, množství, názvy, jednotky a ceny.':msg
  const blocked=!!invalid||!rows.length
  for(const id of ['copy','pdf','printNow'])$(id).disabled=blocked
- const meta=[data.company,data.client&&'Zákazník – '+data.client,data.place&&'Místo – '+data.place,data.day&&data.day.split('-').reverse().join('. ')].filter(Boolean).join('\n')
- $('paper').innerHTML=blocked?'Nabídka není úplná.':'<h1>Cenová nabídka '+esc(data.code)+'</h1><p>'+esc(meta)+'</p><h2>Zemní práce a materiál</h2>'+html+'<div class="end"><p>'+caption+'</p><strong>'+cash(total)+'</strong></div><p>'+esc(data.note)+'</p>'
+ $('preview').disabled=blocked
+ $('preview').onclick=()=>{$('sample').innerHTML=$('paper').innerHTML;$('modal').showModal()}
+ const date=data.day.split('-').reverse().join('. ')
+ const party=(title,v)=>v?'<div><small>'+title+'</small><br>'+esc(v)+'</div>':''
+ const taxes=+data.vat?line('Cena bez DPH',base)+line('DPH '+fmt(+data.vat)+' %',tax):''
+ $('paper').innerHTML=blocked?'Nabídka není úplná.':'<div class="mast"><div><small>Výkopové a zemní práce</small><h1>Cenová nabídka</h1></div><div><b>'+esc(data.code)+'</b><br>'+date+'</div></div><div class="parties">'+party('Dodavatel',data.company)+party('Zákazník',data.client)+party('Místo realizace',data.place)+party('Celkový objem',volume?fmt(volume)+' m³':'')+'</div><table><thead><tr><th>Práce a materiál</th><th>Množství</th><th>Cena / jedn.</th><th>Celkem</th></tr></thead><tbody>'+table+'</tbody></table><div class="end">'+taxes+'<div class="grand">'+caption+'<strong>'+cash(total)+'</strong></div></div>'+(data.note?'<small>Podmínky a poznámky</small><p>'+esc(data.note)+'</p>':'')+'<footer>Děkujeme za Vaši poptávku.</footer>'
 }
 $('more').onclick=()=>{row('segments',[]).querySelector('input').focus();update()}
 $('add').onclick=()=>{row('items',['','','ks','']).querySelector('input').focus();update()}
