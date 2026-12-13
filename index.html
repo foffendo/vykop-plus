@@ -2,11 +2,56 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:24px;background:#f2f4ef;color:#19352f;font:15px system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{letter-spacing:-2px}h2{font-size:19px;margin:0 0 16px}button,input,select,textarea{font:inherit;border:1px solid #d6dfda;background:white;color:inherit;padding:11px;border-radius:9px;min-width:0}button{cursor:pointer;font-weight:650}button:hover{border-color:#52765d}input,textarea,select{width:100%;margin-top:5px;font-size:16px}label,small{font-size:13px;color:#51665e}main{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}section,aside{background:white;border-radius:18px;padding:22px;margin-bottom:16px;border:1px solid #dfe5df}aside{position:sticky;top:15px}article{background:#153b32;color:#daff75;border-radius:13px;padding:20px;margin-bottom:18px}strong{display:block;font-size:32px;letter-spacing:-1px}.lime{background:#d8fa79;border:none}.grid,.segment,.item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;align-items:end}.segment{grid-template-columns:repeat(3,minmax(0,1fr)) auto}.item{grid-template-columns:2fr 1fr 1fr 1fr auto;border-top:1px solid #ddd;padding-top:12px}.line{padding:10px 0;border-bottom:1px solid #ddd;flex-wrap:nowrap;break-inside:avoid}.line span{overflow-wrap:anywhere;min-width:0}b{white-space:nowrap}#paper{display:none}summary{cursor:pointer;font-weight:bold;margin-bottom:14px}p{white-space:pre-wrap;overflow-wrap:anywhere}input:invalid{border-color:#bd5137}
 @media(max-width:940px){main{display:block}body{padding:12px}section,aside{padding:14px}.item{grid-template-columns:1fr 1fr 1fr auto}.item label:first-child{grid-column:1/-1}nav{gap:5px}button{padding:10px}header{margin-bottom:15px}h1{margin:6px 0}article{position:static}}
-body{background:#edf2f1;font-family:"Segoe UI",system-ui,sans-serif}header{margin-bottom:20px}header h1{margin:0;font-size:36px}section,aside{box-shadow:0 6px 20px #17372e08}h2{display:flex;align-items:center;gap:12px}h2 i{font:700 13px system-ui;background:#e4f2dc;color:#315b41;padding:7px;border-radius:9px}input,textarea,select{background:#f8faf9}input:focus,textarea:focus,select:focus{outline:2px solid #51876d}button:disabled{opacity:.5;cursor:default}article{background:linear-gradient(115deg,#113e35,#21594a);padding:24px}article strong{font-size:clamp(28px,4vw,40px);margin:7px 0}#stats,#caption{color:white;font-size:14px}#volume{background:#e5f3ed;padding:10px;border-radius:10px}.job{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:10px;align-items:end;padding:14px 0;border-top:1px solid #dae4dc}.job label{min-width:0}.job input:disabled{opacity:.55}.job output{grid-column:1/-1;text-align:right;font-size:14px;font-weight:650;color:#27674e}.item{margin-top:12px}.item button,.segment button{color:#a44936}aside{max-height:calc(100vh - 35px);overflow:auto}#preview{width:100%;margin-bottom:12px}dialog{border:none;border-radius:16px;width:min(850px,96vw);padding:20px}dialog::backdrop{background:#102f28aa}
+body{background:#edf2f1;font-family:"Segoe UI",system-ui,sans-serif}header{margin-bottom:20px}header h1{margin:0;font-size:36px}section,aside{box-shadow:0 6px 20px #17372e08}h2{display:flex;align-items:center;gap:12px}h2 i{font:700 13px system-ui;background:#e4f2dc;color:#315b41;padding:7px;border-radius:9px}input,textarea,select{background:#f8faf9}input:focus,textarea:focus,select:focus{outline:2px solid #51876d}button:disabled{opacity:.5;cursor:default}article{background:linear-gradient(115deg,#113e35,#21594a);padding:24px}article strong{font-size:clamp(28px,4vw,40px);margin:7px 0}#stats,#caption{color:white;font-size:14px}#volume{background:#e5f3ed;padding:10px;border-radius:10px}.job{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:10px;align-items:start;padding:14px 0;border-top:1px solid #dae4dc}.job label{min-width:0}.job input:disabled{opacity:.55}.job output{grid-column:1/-1;text-align:right;font-size:14px;font-weight:650;color:#27674e}.item{margin-top:12px}.item button,.segment button{color:#a44936}aside{max-height:calc(100vh - 35px);overflow:auto}#preview{width:100%;margin-bottom:12px}dialog{border:none;border-radius:16px;width:min(850px,96vw);padding:20px}dialog::backdrop{background:#102f28aa}
 .totals-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.totals-grid>div{background:#f0f6f1;border-radius:10px;padding:10px;color:#60756b;font-size:12px}.totals-grid strong{font-size:18px;color:#19352f;margin-top:4px}.job .hint{display:block;color:#80958b;font-size:11px;margin-top:3px}.sheet{color:#183d36;font:14px/1.5 "Segoe UI",sans-serif;overflow-wrap:anywhere}.mast{display:flex;justify-content:space-between;align-items:center;border-top:6px solid #17493f;padding:18px 0;border-bottom:1px solid #aac2bc}.mast h1{font-size:2em;letter-spacing:-1px;margin:0}.sheet small{font-size:.8em;text-transform:uppercase;letter-spacing:1.3px;color:#427363;font-weight:bold}.parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0}.parties div{white-space:pre-line}.sheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.94em}.sheet th,.sheet td{padding:10px 6px;text-align:right;border-bottom:1px solid #cfddd8}.sheet th{background:#e5f1ed}.sheet :is(th,td):first-child{text-align:left;width:36%}.sheet tr,.end,.parties{break-inside:avoid}.end{margin:18px 0 24px auto;width:65%}.grand{border-top:3px solid #17493f;padding:12px;background:#edf6da;text-align:right}.sheet footer{border-top:1px solid #bfd2cc;padding-top:12px;margin-top:30px;font-size:.9em}
 @media(max-width:940px){aside{max-height:none}.job{grid-template-columns:1fr 1fr}.job label:first-child{grid-column:1/-1}.sheet{font-size:12px}.end{width:100%}.sheet td,.sheet th{padding:6px 2px}.mast{display:block}}
 @media print{body{background:white;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,main,dialog{display:none!important}#paper{display:block;font-size:10.5pt}.sheet .mast{display:flex}.end{width:60%}.sheet td,.sheet th{padding:8px 5px}strong{font-size:24px}@page{size:A4;margin:16mm}}
 body{color:#16332c;background:#e8eeeb}section,aside{border-color:#c4d2cc}button,input,select,textarea{border-color:#b7c8c0}label,small{color:#405a4f}input,textarea,select{background:#fbfdfc}.line{border-color:#c5d2cd}.job{border-color:#c2d0c9}.sheet th{background:#dcebe5}
+
+/* Náhled nabídky: samostatný dokument, nezávislý na formuláři. */
+#modal{width:min(920px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:0;background:#e8eeeb;color:#16332c;overflow:hidden;box-shadow:0 20px 70px #102f2850}
+#modal[open]{display:flex;flex-direction:column}
+.preview-toolbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:white;padding:12px 16px;border-bottom:1px solid #c4d2cc}
+.preview-toolbar nav{justify-content:flex-end;gap:8px}
+.preview-toolbar strong{font-size:16px;letter-spacing:0}
+.preview-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px}
+#sample{width:100%;max-width:210mm;min-height:280mm;margin:0 auto;background:white;padding:clamp(12px,4vw,16mm);box-shadow:0 3px 15px #102f2817}
+.sheet{font-size:14px;line-height:1.5}
+.sheet .mast{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.sheet .mast>div{min-width:0}
+.sheet .mast h1{font-size:clamp(21px,4vw,28px)}
+.sheet .mast b{white-space:normal}
+.sheet .parties{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.sheet table{width:100%;table-layout:fixed;border-collapse:collapse}
+.sheet th,.sheet td{vertical-align:top;overflow-wrap:anywhere;white-space:normal}
+.sheet th:first-child,.sheet td:first-child{width:37%}
+.sheet th:nth-child(2),.sheet td:nth-child(2){width:19%}
+.sheet th:nth-child(3),.sheet td:nth-child(3){width:22%}
+.sheet th:nth-child(4),.sheet td:nth-child(4){width:22%}
+.sheet .end{width:min(100%,360px)}
+.sheet .grand strong{font-size:28px;overflow-wrap:anywhere;letter-spacing:-.5px}
+.sheet .end .line b{white-space:normal;text-align:right}
+@media screen and (max-width:600px){
+ #modal{width:calc(100% - 12px);max-height:calc(100% - 12px);border-radius:12px}
+ .preview-toolbar{padding:10px;justify-content:space-between}
+ .preview-toolbar button{padding:8px;font-size:13px}
+ .preview-scroll{padding:8px}
+ #sample{min-height:0;padding:12px;font-size:12px}
+ .sheet .parties{gap:12px}
+ .sheet th,.sheet td{padding:7px 3px;font-size:11px}
+ .sheet .grand strong{font-size:24px}
+}
+@media print{
+ html,body{width:auto;max-width:none;margin:0;padding:0;background:white;overflow:visible!important}
+ body>header,body>main,body>dialog{display:none!important}
+ #paper{display:block!important;width:100%;margin:0;padding:0;font:10.5pt/1.5 "Segoe UI",sans-serif;overflow:visible}
+ #paper .mast h1{font-size:22pt}
+ #paper .parties{gap:16px 24px}
+ #paper .end{width:60%}
+ #paper .grand strong{font-size:22pt}
+ #paper thead{display:table-header-group}
+ #paper tr{break-inside:avoid;page-break-inside:avoid}
+}
 </style>
 <header><h1>Výkop<span style="color:#70922a">+</span></h1><nav><button id="fresh">Nová zakázka</button><button id="pdf" class="lime">Tisk / PDF</button></nav></header>
 <main><div>
@@ -14,7 +59,7 @@ body{color:#16332c;background:#e8eeeb}section,aside{border-color:#c4d2cc}button,
 <details><summary>Moje firma a kontakt</summary><label>Dodavatel, IČO, telefon nebo e-mail<textarea id="company"></textarea></label></details></section>
 <section><h2><i>02</i>Úseky výkopu</h2><div id="segments"></div><nav><button id="more">+ Další úsek</button><b id="volume"></b></nav></section>
 <section><h2><i>03</i>Práce bagru</h2>
-<div class="job"><label>Název položky<input id="excavName" value="Výkop bagrem"><small class="hint">Objem se doplní z úseků</small></label><label>Objem (m³)<input id="qty" readonly></label><label>Kč / m³<input type="number" min="0" step="any" id="rate" value="650"></label><output id="cubeSum"></output></div>
+<div class="job"><label>Popis úkolové práce<input id="excavName" value="Výkop bagrem"><small class="hint">Objem se doplní z úseků</small></label><label>Objem (m³)<input id="qty" readonly></label><label>Kč / m³<input type="number" min="0" step="any" id="rate" value="650"></label><output id="cubeSum"></output></div>
 <div class="job"><label>Popis hodinové práce<input id="hourName" value="Hodinová práce"></label><label>Hodiny<input placeholder="0" type="number" min="0" step="any" id="hours"></label><label>Kč / hod.<input placeholder="0" type="number" min="0" step="any" id="hourRate"></label><output id="hourSum"></output></div>
 <small>Objem se sčítá ze všech úseků. Hodiny přičteme zvlášť. Částky zde jsou před přirážkou a DPH.</small></section>
 <section><h2><i>04</i>Další práce a materiál</h2><small>Vyplň skutečné množství. Prázdné a nulové množství se neúčtuje.</small><div id="items"></div><button id="add">+ Vlastní položka</button></section>
@@ -22,7 +67,7 @@ body{color:#16332c;background:#e8eeeb}section,aside{border-color:#c4d2cc}button,
 <h2>Nabídka pro zákazníka</h2><div id="lines"></div><div class="totals-grid"><div>Práce<strong id="workTotal">0 Kč</strong></div><div>Další položky<strong id="materialTotal">0 Kč</strong></div></div><br>
 <div class="grid"><label>Přirážka (%)<input type="number" min="0" step="any" id="extra" value="0"></label><label>DPH (%)<input type="number" min="0" max="100" step="any" id="vat" value="0"></label></div>
 <small>Přirážka je zahrnutá v cenách položek. DPH nech na nule, pokud ji nepřipočítáváš.</small><p><label>Poznámka do nabídky<textarea rows="3" id="note"></textarea></label></p>
-<button id="preview">Náhled nabídky</button><nav><button id="copy">Kopírovat nabídku</button><button class="lime" id="printNow">Tisk / PDF</button></nav><p><small id="status" role="status"></small></p></aside></main><div id="paper" class="sheet"></div><dialog id="modal"><nav><button onclick="this.closest('dialog').close()">Zavřít</button><button class="lime" onclick="this.closest('dialog').close();window.print()">Tisk / PDF</button></nav><br><div class="sheet" id="sample"></div></dialog>
+<button id="preview">Náhled nabídky</button><nav><button id="copy">Kopírovat nabídku</button><button class="lime" id="printNow">Tisk / PDF</button></nav><p><small id="status" role="status"></small></p></aside></main><div id="paper" class="sheet"></div><dialog id="modal" aria-labelledby="previewTitle"><div class="preview-toolbar"><strong id="previewTitle">Náhled nabídky</strong><nav><button type="button" id="closePreview">Zavřít</button><button type="button" class="lime" id="printPreview">Tisk / PDF</button></nav></div><div class="preview-scroll"><div class="sheet" id="sample"></div></div></dialog>
 <script>
 const $=id=>document.getElementById(id), key='vykop-plus-1'
 const fmt=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:6}), cash=n=>fmt(n)+' Kč', round=n=>Math.round((n+Number.EPSILON)*100)/100
@@ -62,14 +107,14 @@ function update(){
  $('qty').value=fmt(volume)
  $('cubeSum').textContent=cash(round(volume*data.rate))
  $('hourSum').textContent=cash(round(data.hours*data.hourRate))
- const rows=[[data.excavName,volume,'m³',data.rate],[data.hourName,data.hours,'h',data.hourRate],...data.items].filter(r=>+r[1]>0)
+ const rows=[[data.excavName,volume,'m³',data.rate,true],[data.hourName,data.hours,'h',data.hourRate,true],...data.items.map(r=>[...r,false])].filter(r=>+r[1]>0)
  const invalid=document.querySelector('input:enabled:invalid')||rows.some(([n,q,u,p])=>!n.trim()||!u.trim()||!(+p>0))||data.segments.some(v=>v.some(Number)&&!v.every(x=>+x>0))
  let base=0,work=0,materials=0,table=""
  const line=(name,price,detail='')=>'<div class="line"><span>'+esc(name)+(detail?'<br><small>'+esc(detail)+'</small>':'')+'</span><b>'+cash(price)+'</b></div>'
- let html=rows.map(([name,q,u,p],index)=>{
+ let html=rows.map(([name,q,u,p,isWork])=>{
   const rate=round(p*(1+data.extra/100)),cost=round(q*rate)
   table+='<tr><td>'+esc(name)+'</td><td>'+fmt(+q)+' '+esc(u)+'</td><td>'+cash(rate)+'</td><td>'+cash(cost)+'</td></tr>'
-  base=round(base+cost);if(index<2)work=round(work+cost);else materials=round(materials+cost);return line(name,cost,fmt(+q)+' '+u+' × '+cash(rate))
+  base=round(base+cost);if(isWork)work=round(work+cost);else materials=round(materials+cost);return line(name,cost,fmt(+q)+' '+u+' × '+cash(rate))
  }).join('')
  const tax=round(base*data.vat/100),total=round(base+tax)
  if(+data.vat)html+=line('Bez DPH',base)+line('DPH '+fmt(+data.vat)+' %',tax)
@@ -83,7 +128,6 @@ function update(){
  const blocked=!!invalid||!rows.length
  for(const id of ['copy','pdf','printNow'])$(id).disabled=blocked
  $('preview').disabled=blocked
- $('preview').onclick=()=>{$('sample').innerHTML=$('paper').innerHTML;$('modal').showModal()}
  const date=data.day.split('-').reverse().join('. ')
  const party=(title,v)=>v?'<div><small>'+title+'</small><br>'+esc(v)+'</div>':''
  const taxes=+data.vat?line('Cena bez DPH',base)+line('DPH '+fmt(+data.vat)+' %',tax):''
@@ -93,7 +137,26 @@ $('more').onclick=()=>{row('segments',[]).querySelector('input').focus();update(
 $('add').onclick=()=>{row('items',['','','ks','']).querySelector('input').focus();update()}
 document.addEventListener('input',update)
 $('fresh').onclick=()=>{if(confirm('Začít novou zakázku? Aktuální nabídku nahradíš. Firma, sazby a seznam prací zůstanou.'))init({company:$('company').value,rate:$('rate').value,hourRate:$('hourRate').value,items:read('items').map(([n,q,u,p])=>[n,'',u,p])})}
-$('pdf').onclick=$('printNow').onclick=()=>window.print()
+$('preview').onclick=()=>{
+ update()
+ if($('preview').disabled)return
+ $('sample').innerHTML=$('paper').innerHTML
+ const modal=$('modal')
+ if(!modal.open)modal.showModal()
+ modal.querySelector('.preview-scroll').scrollTop=0
+}
+$('closePreview').onclick=()=>$('modal').close()
+$('modal').addEventListener('click',e=>{
+ if(e.target!==$('modal'))return
+ const r=$('modal').getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close()
+})
+function printOffer(){
+ if($('modal').open)$('modal').close()
+ update()
+ if(!$('pdf').disabled)window.print()
+}
+$('pdf').onclick=$('printNow').onclick=$('printPreview').onclick=printOffer
 $('copy').onclick=async()=>{
  const paper=$('paper');paper.style.display='block';const text=paper.innerText;paper.style.display=''
  try{await navigator.clipboard.writeText(text);$('status').textContent='Zkopírováno.'}catch{$('status').textContent='Prohlížeč nepovolil kopírování.'}
