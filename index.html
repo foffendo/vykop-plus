@@ -14,7 +14,7 @@ body{color:#16332c;background:#e8eeeb}section,aside{border-color:#c4d2cc}button,
 <details><summary>Moje firma a kontakt</summary><label>Dodavatel, IČO, telefon nebo e-mail<textarea id="company"></textarea></label></details></section>
 <section><h2><i>02</i>Úseky výkopu</h2><div id="segments"></div><nav><button id="more">+ Další úsek</button><b id="volume"></b></nav></section>
 <section><h2><i>03</i>Práce bagru</h2>
-<div class="job"><label>Výkop bagrem<small class="hint">Objem se doplní z úseků</small></label><label>Objem (m³)<input id="qty" readonly></label><label>Kč / m³<input type="number" min="0" step="any" id="rate" value="650"></label><output id="cubeSum"></output></div>
+<div class="job"><label>Název položky<input id="excavName" value="Výkop bagrem"><small class="hint">Objem se doplní z úseků</small></label><label>Objem (m³)<input id="qty" readonly></label><label>Kč / m³<input type="number" min="0" step="any" id="rate" value="650"></label><output id="cubeSum"></output></div>
 <div class="job"><label>Popis hodinové práce<input id="hourName" value="Hodinová práce"></label><label>Hodiny<input placeholder="0" type="number" min="0" step="any" id="hours"></label><label>Kč / hod.<input placeholder="0" type="number" min="0" step="any" id="hourRate"></label><output id="hourSum"></output></div>
 <small>Objem se sčítá ze všech úseků. Hodiny přičteme zvlášť. Částky zde jsou před přirážkou a DPH.</small></section>
 <section><h2><i>04</i>Další práce a materiál</h2><small>Vyplň skutečné množství. Prázdné a nulové množství se neúčtuje.</small><div id="items"></div><button id="add">+ Vlastní položka</button></section>
@@ -45,6 +45,7 @@ function row(id,values){
 }
 const read=id=>Array.from($(id).children,r=>Array.from(r.querySelectorAll('input'),i=>i.value))
 function init(data={}){
+ if(!('excavName' in data))data.excavName='Výkop bagrem'
  if(!('hourName' in data))data.hourName='Hodinová práce'
  fields.forEach(f=>f.value=data[f.id]??(f.id==='day'?new Date().toLocaleDateString('sv-SE'):f.defaultValue))
  $('segments').replaceChildren();$('items').replaceChildren()
@@ -61,7 +62,7 @@ function update(){
  $('qty').value=fmt(volume)
  $('cubeSum').textContent=cash(round(volume*data.rate))
  $('hourSum').textContent=cash(round(data.hours*data.hourRate))
- const rows=[['Výkop bagrem',volume,'m³',data.rate],[data.hourName,data.hours,'h',data.hourRate],...data.items].filter(r=>+r[1]>0)
+ const rows=[[data.excavName,volume,'m³',data.rate],[data.hourName,data.hours,'h',data.hourRate],...data.items].filter(r=>+r[1]>0)
  const invalid=document.querySelector('input:enabled:invalid')||rows.some(([n,q,u,p])=>!n.trim()||!u.trim()||!(+p>0))||data.segments.some(v=>v.some(Number)&&!v.every(x=>+x>0))
  let base=0,work=0,materials=0,table=""
  const line=(name,price,detail='')=>'<div class="line"><span>'+esc(name)+(detail?'<br><small>'+esc(detail)+'</small>':'')+'</span><b>'+cash(price)+'</b></div>'
